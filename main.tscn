@@ -12,8 +12,6 @@ rings = 16
 render_priority = 0
 shader = ExtResource("1_ig7tw")
 shader_parameter/base_color = Color(0.8, 0.2, 0.2, 1)
-shader_parameter/metallic = 0.0
-shader_parameter/roughness = 0.32
 shader_parameter/normal_map = ExtResource("2_0xm2m")
 shader_parameter/color_map = ExtResource("2_h2yge")
 
