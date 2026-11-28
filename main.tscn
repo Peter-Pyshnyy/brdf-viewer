@@ -1,27 +1,44 @@
-[gd_scene load_steps=6 format=3 uid="uid://b2sj4rhhcj7d3"]
+[gd_scene load_steps=11 format=3 uid="uid://b2sj4rhhcj7d3"]
 
 [ext_resource type="Shader" uid="uid://df5nctdv14eqc" path="res://shaders/default.gdshader" id="1_ig7tw"]
 [ext_resource type="Texture2D" uid="uid://16mef6yohr42" path="res://assets/wood/BarkPoplar001_NRM_2K.jpg" id="2_0xm2m"]
 [ext_resource type="Texture2D" uid="uid://cgpxt0yf5wuaj" path="res://assets/wood/BarkPoplar001_COL_2K.jpg" id="2_h2yge"]
+[ext_resource type="CompressedCubemap" uid="uid://1tepblv8sm2l" path="res://assets/cubemap/Yokohama.jpg" id="3_lquwl"]
+[ext_resource type="Texture2D" uid="uid://nh3vle8pyi0b" path="res://assets/cubemap/panorama_image.png" id="4_1bvp3"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_0xm2m"]
-radial_segments = 16
-rings = 16
+radial_segments = 32
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_h2yge"]
 render_priority = 0
 shader = ExtResource("1_ig7tw")
 shader_parameter/base_color = Color(0.8, 0.2, 0.2, 1)
+shader_parameter/ambient_strength = 0.2
+shader_parameter/Ks = 0.5
 shader_parameter/normal_map = ExtResource("2_0xm2m")
-shader_parameter/color_map = ExtResource("2_h2yge")
+shader_parameter/color = ExtResource("2_h2yge")
+shader_parameter/cubemap = ExtResource("3_lquwl")
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_h2yge"]
+panorama = ExtResource("4_1bvp3")
+
+[sub_resource type="Sky" id="Sky_7mycd"]
+sky_material = SubResource("PanoramaSkyMaterial_h2yge")
+
+[sub_resource type="Environment" id="Environment_272bh"]
+background_mode = 2
+sky = SubResource("Sky_7mycd")
 
 [node name="Node3D" type="Node3D"]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -0.16855, 0.256112, -0.0522506)
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -0.229569, -0.427994, -0.0101943)
 gi_mode = 0
 mesh = SubResource("SphereMesh_0xm2m")
 surface_material_override/0 = SubResource("ShaderMaterial_h2yge")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.21563, 1.93565, 1.5596)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_272bh")
