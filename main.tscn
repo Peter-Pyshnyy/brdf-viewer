@@ -1,0 +1,29 @@
+[gd_scene load_steps=6 format=3 uid="uid://b2sj4rhhcj7d3"]
+
+[ext_resource type="Shader" uid="uid://df5nctdv14eqc" path="res://shaders/default.gdshader" id="1_ig7tw"]
+[ext_resource type="Texture2D" uid="uid://16mef6yohr42" path="res://assets/wood/BarkPoplar001_NRM_2K.jpg" id="2_0xm2m"]
+[ext_resource type="Texture2D" uid="uid://cgpxt0yf5wuaj" path="res://assets/wood/BarkPoplar001_COL_2K.jpg" id="2_h2yge"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_0xm2m"]
+radial_segments = 16
+rings = 16
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h2yge"]
+render_priority = 0
+shader = ExtResource("1_ig7tw")
+shader_parameter/base_color = Color(0.8, 0.2, 0.2, 1)
+shader_parameter/metallic = 0.0
+shader_parameter/roughness = 0.32
+shader_parameter/normal_map = ExtResource("2_0xm2m")
+shader_parameter/color_map = ExtResource("2_h2yge")
+
+[node name="Node3D" type="Node3D"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -0.16855, 0.256112, -0.0522506)
+gi_mode = 0
+mesh = SubResource("SphereMesh_0xm2m")
+surface_material_override/0 = SubResource("ShaderMaterial_h2yge")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.21563, 1.93565, 1.5596)
