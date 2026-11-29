@@ -37,8 +37,11 @@ gi_mode = 0
 mesh = SubResource("SphereMesh_0xm2m")
 surface_material_override/0 = SubResource("ShaderMaterial_h2yge")
 
-[node name="OmniLight3D" type="OmniLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.21563, 1.93565, 1.5596)
+[node name="LightPivot" type="Node3D" parent="."]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -0.229569, -0.427994, -0.0101943)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="LightPivot"]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -0.493031, 1.18182, 0.784897)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_272bh")
