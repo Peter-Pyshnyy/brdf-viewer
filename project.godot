@@ -11,4 +11,5 @@ config_version=5
 [application]
 
 config/name="brdf-viewer"
+run/main_scene="uid://b2sj4rhhcj7d3"
 config/features=PackedStringArray("4.4", "Forward Plus")
